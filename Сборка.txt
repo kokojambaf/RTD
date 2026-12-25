@@ -1,0 +1,12 @@
+Для сборки под Windows x64 в PowerShell 7 выполни
+
+    ./build.ps1 -Release
+
+Результат — RTD.exe в текущей папке. Используются .NET SDK 10 (компилятор Roslyn), .NET Framework 4.8 Developer Pack и Windows SDK 10.0.26100.0. При другой версии SDK поправь переменную $kit в build.ps1. Для запуска приложения на исходном компьютере эти инструменты сборки не требуются.
+
+Чтобы повторить проверки, положи восемь исходных снимков рядом с исходниками под именами ready.png, battle.png, cards.png, cards2.png, downfall.png, heal.png, defeat.png и free.png в порядке сообщений. free.png — фрагмент 650×202 с Mummy. Запускай тесты из отдельной папки, так как они создают там тестовые RTD.json, trial.rtd и изображения окон.
+
+    ./build.ps1
+    ./Test.exe --offline
+
+Код выбора карт находится в Curse.cs, Catalog.cs и CardMenu.cs. За лечение отвечает Pulse.cs, за переключение бесплатных юнитов — FreeUnits.cs. Проверка экрана и таймеров — в Hud.cs и Numbers.cs, логика очереди — в Bot.cs, прогноз расхода эликсира — в FinishWave.cs. Системные клики и ограничения окна реализованы в Game.cs. Примеры сценариев находятся в Checks.cs.

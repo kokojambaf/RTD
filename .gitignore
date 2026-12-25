@@ -1,0 +1,11 @@
+*.exe
+*.dll
+*.pdb
+*.log
+*.png
+*.jpg
+*.rtd
+RTD.json*
+.vs/
+bin/
+obj/
